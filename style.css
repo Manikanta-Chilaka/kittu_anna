@@ -1,0 +1,843 @@
+:root {
+    --bg-dark: #07060b;
+    --primary: #f59e0b;
+    --secondary: #ec4899;
+    --accent: #8b5cf6;
+    --text: #f8fafc;
+    --gold: #fbbf24;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body,
+html {
+    width: 100%;
+    height: 100vh;
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text);
+    overflow: hidden;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* ============ FLASH OVERLAY ============ */
+.flash-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: white;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.1s;
+}
+
+.flash-overlay.flash {
+    animation: flashBang 0.6s ease-out forwards;
+}
+
+@keyframes flashBang {
+    0% {
+        opacity: 0.85;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* ============ BACKGROUND ============ */
+.background-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background:
+        radial-gradient(ellipse at 20% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(236, 72, 153, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(30, 20, 60, 1) 0%, #07060b 80%);
+    z-index: -2;
+}
+
+.floating-stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle var(--dur) infinite ease-in-out;
+    opacity: 0;
+}
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* ============ SCREENS ============ */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.2s ease-in-out, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: scale(0.95);
+}
+
+.screen.active {
+    opacity: 1;
+    pointer-events: all;
+    transform: scale(1);
+}
+
+/* ============ INTRO SCREEN ============ */
+.sparkle-ring {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border: 2px solid transparent;
+    border-image: linear-gradient(45deg, var(--gold), var(--secondary), var(--accent)) 1;
+    border-radius: 50%;
+    animation: spinRing 8s linear infinite;
+    opacity: 0.15;
+}
+
+@keyframes spinRing {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.glass-panel {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 2.5rem 2rem;
+    border-radius: 28px;
+    text-align: center;
+    max-width: 92%;
+    width: 420px;
+    box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    position: relative;
+    z-index: 2;
+}
+
+.crown {
+    font-size: 2.5rem;
+    margin-bottom: 0.3rem;
+    animation: bounce 2s infinite ease-in-out;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.glow-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+    background: linear-gradient(135deg, #fbbf24, #f59e0b, #ec4899, #8b5cf6);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s ease infinite;
+    filter: drop-shadow(0 0 15px rgba(245, 158, 11, 0.3));
+}
+
+@keyframes shimmer {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.name-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.2rem;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+    text-shadow: 0 0 20px rgba(251, 191, 36, 0.4);
+    animation: fadeInUp 1s 0.3s ease both;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0.8rem 0;
+    opacity: 0.4;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    height: 1px;
+    width: 60px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+
+.divider span {
+    color: var(--gold);
+    font-size: 0.7rem;
+}
+
+.quote {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #e2e8f0;
+    font-style: italic;
+    margin-bottom: 0.3rem;
+    animation: fadeInUp 1s 0.5s ease both;
+}
+
+.telugu-sub {
+    font-size: 0.85rem;
+    color: #a78bfa;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+    animation: fadeInUp 1s 0.7s ease both;
+}
+
+/* Progress bar loader */
+.wait-container {
+    animation: fadeIn 1s 1.5s ease both;
+}
+
+.wait-text {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #64748b;
+    display: block;
+    margin-bottom: 0.7rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--secondary), var(--accent));
+    border-radius: 4px;
+    animation: fillBar 5.5s 1s ease-in-out forwards;
+}
+
+@keyframes fillBar {
+    to {
+        width: 100%;
+    }
+}
+
+/* ============ CAKE SCREEN ============ */
+#cake-screen {
+    justify-content: center;
+    padding-top: 0;
+}
+
+.instruction {
+    text-align: center;
+    z-index: 10;
+    transition: opacity 0.6s, transform 0.6s;
+    margin-bottom: 1.5rem;
+}
+
+.instruction.hidden {
+    opacity: 0;
+    transform: translateY(-20px);
+    pointer-events: none;
+}
+
+.instruction h2 {
+    font-size: 1.6rem;
+    margin-bottom: 0.3rem;
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+}
+
+.instruction p {
+    color: #94a3b8;
+    font-size: 0.95rem;
+}
+
+.swipe-hint {
+    margin-top: 0.8rem;
+}
+
+.swipe-hand {
+    font-size: 1.5rem;
+    display: inline-block;
+    animation: swipeAnim 2s infinite ease-in-out;
+}
+
+@keyframes swipeAnim {
+
+    0%,
+    100% {
+        transform: translateX(-30px);
+        opacity: 0.4;
+    }
+
+    50% {
+        transform: translateX(30px);
+        opacity: 1;
+    }
+}
+
+/* ===== Cake wrapper ===== */
+.cake-area {
+    position: relative;
+    width: 75vw;
+    max-width: 320px;
+    height: 75vw;
+    max-height: 320px;
+    z-index: 5;
+    cursor: crosshair;
+    transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cake-area.moved-down {
+    position: fixed;
+    bottom: 3vh;
+    left: 50%;
+    transform: translateX(-50%) scale(0.7);
+}
+
+.cake-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 130%;
+    height: 130%;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.15) 0%, transparent 65%);
+    border-radius: 50%;
+    animation: pulseGlow 3s infinite ease-in-out;
+    pointer-events: none;
+}
+
+@keyframes pulseGlow {
+
+    0%,
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.15);
+        opacity: 1;
+    }
+}
+
+.cake-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    perspective: 800px;
+    transform-style: preserve-3d;
+}
+
+.cake-base,
+.cake-half {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 18px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.cake-base {
+    opacity: 1;
+    transition: opacity 0.2s;
+}
+
+.cake-half {
+    opacity: 0;
+    will-change: transform;
+    backface-visibility: hidden;
+}
+
+.cake-half.left {
+    clip-path: inset(0 50% 0 0);
+    transform-origin: left center;
+}
+
+.cake-half.right {
+    clip-path: inset(0 0 0 50%);
+    transform-origin: right center;
+}
+
+/* Cream filling between halves */
+.cream-fill {
+    position: absolute;
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 90%;
+    background: linear-gradient(180deg,
+            #fef3c7 0%,
+            #fde68a 20%,
+            #92400e 40%,
+            #78350f 50%,
+            #92400e 60%,
+            #fde68a 80%,
+            #fef3c7 100%);
+    border-radius: 3px;
+    opacity: 0;
+    z-index: 3;
+    transition: opacity 0.5s 0.4s;
+    box-shadow: 0 0 15px rgba(251, 191, 36, 0.5);
+}
+
+.cream-fill.show {
+    opacity: 1;
+}
+
+/* Knife blade */
+.knife-blade {
+    position: absolute;
+    font-size: 2.5rem;
+    opacity: 0;
+    z-index: 20;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%) rotate(90deg);
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.8));
+    pointer-events: none;
+    transition: none;
+}
+
+.knife-blade.sweeping {
+    opacity: 1;
+    animation: knifeSweep 0.6s ease-in-out forwards;
+}
+
+@keyframes knifeSweep {
+    0% {
+        top: -40px;
+        opacity: 1;
+        transform: translateX(-50%) rotate(90deg);
+    }
+
+    50% {
+        top: 50%;
+        opacity: 1;
+        transform: translateX(-50%) rotate(90deg) scale(1.1);
+    }
+
+    100% {
+        top: calc(100% + 40px);
+        opacity: 0;
+        transform: translateX(-50%) rotate(90deg);
+    }
+}
+
+/* Knife trail canvas */
+.knife-trail {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 15;
+    border-radius: 18px;
+}
+
+/* ===== Cut animations ===== */
+.cake-container.cutting .cake-base {
+    opacity: 0;
+}
+
+.cake-container.cutting .cake-half {
+    opacity: 1;
+}
+
+.cake-container.cut .cake-half.left {
+    animation: splitLeft3D 1.4s 0.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cake-container.cut .cake-half.right {
+    animation: splitRight3D 1.4s 0.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes splitLeft3D {
+    0% {
+        transform: translateX(0) rotateY(0) translateZ(0);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    100% {
+        transform: translateX(-35px) rotateY(25deg) translateZ(-20px) translateY(12px);
+        box-shadow: 10px 30px 60px rgba(0, 0, 0, 0.4);
+    }
+}
+
+@keyframes splitRight3D {
+    0% {
+        transform: translateX(0) rotateY(0) translateZ(0);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    100% {
+        transform: translateX(35px) rotateY(-25deg) translateZ(-20px) translateY(12px);
+        box-shadow: -10px 30px 60px rgba(0, 0, 0, 0.4);
+    }
+}
+
+/* Slice glow line */
+.slice-line {
+    position: absolute;
+    background: linear-gradient(180deg, transparent, #fff, var(--gold), #fff, transparent);
+    width: 4px;
+    height: 0;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    box-shadow: 0 0 20px #fff, 0 0 40px var(--gold), 0 0 60px var(--secondary);
+    pointer-events: none;
+    z-index: 12;
+    border-radius: 2px;
+}
+
+.slice-line.active {
+    animation: sliceDown 0.6s ease-out forwards;
+}
+
+@keyframes sliceDown {
+    0% {
+        height: 0;
+        opacity: 1;
+    }
+
+    50% {
+        height: 100%;
+        opacity: 1;
+    }
+
+    80% {
+        height: 100%;
+        opacity: 0.6;
+    }
+
+    100% {
+        height: 100%;
+        opacity: 0;
+    }
+}
+
+/* Sparkle Canvas */
+#sparkle-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 20;
+}
+
+/* ============ CELEBRATION - TOP ALIGNED ============ */
+.celebration {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: auto;
+    max-height: 65vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+    padding: 2.5rem 1rem 1.5rem;
+    opacity: 0;
+    transform: translateY(-50px);
+    transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 30;
+    background: linear-gradient(to bottom, rgba(7, 6, 11, 1) 0%, rgba(7, 6, 11, 0.95) 85%, transparent 100%);
+    overflow-y: auto;
+}
+
+.celebration.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.cel-sparkles {
+    font-size: 1.1rem;
+    margin-bottom: 0.15rem;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.gradient-text {
+    font-size: 1.4rem;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    background: linear-gradient(135deg, #ec4899, #8b5cf6, #3b82f6, #fbbf24);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.2rem;
+    animation: shimmer 4s ease infinite;
+}
+
+.cel-quote {
+    color: #cbd5e1;
+    font-size: 0.78rem;
+    font-style: italic;
+    margin-bottom: 0.4rem;
+    max-width: 320px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.4;
+}
+
+.telugu-block {
+    background: rgba(139, 92, 246, 0.08);
+    border: 1px solid rgba(139, 92, 246, 0.15);
+    border-radius: 12px;
+    padding: 0.5rem 0.8rem;
+    margin-bottom: 0.3rem;
+    max-width: 340px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.telugu-main {
+    font-size: 0.72rem;
+    color: #c4b5fd;
+    margin-bottom: 0.3rem;
+    line-height: 1.5;
+}
+
+.telugu-wish {
+    font-size: 0.85rem;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+    line-height: 1.5;
+}
+
+.telugu-blessing {
+    font-size: 0.7rem;
+    color: #a78bfa;
+    line-height: 1.5;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.15), rgba(236, 72, 153, 0.15));
+    border: 1px solid rgba(251, 191, 36, 0.25);
+    border-radius: 50px;
+}
+
+.badge span {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+/* ============ CONFETTI ============ */
+.confetti-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 25;
+    overflow: hidden;
+}
+
+.confetti-piece {
+    position: absolute;
+    opacity: 0;
+    border-radius: 2px;
+}
+
+@keyframes fallConfetti {
+    0% {
+        opacity: 1;
+        transform: translateY(-60px) rotate(0deg) scale(1);
+    }
+
+    80% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(110vh) rotate(900deg) scale(0.5);
+    }
+}
+
+/* ============ ANIMATIONS ============ */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Screen shake */
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    15% {
+        transform: translateX(-8px) rotate(-0.5deg);
+    }
+
+    30% {
+        transform: translateX(8px) rotate(0.5deg);
+    }
+
+    45% {
+        transform: translateX(-6px);
+    }
+
+    60% {
+        transform: translateX(6px);
+    }
+
+    75% {
+        transform: translateX(-3px);
+    }
+
+    90% {
+        transform: translateX(3px);
+    }
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 380px) {
+    .glow-title {
+        font-size: 2.2rem;
+    }
+
+    .name-title {
+        font-size: 2.5rem;
+    }
+
+    .glass-panel {
+        padding: 2rem 1.5rem;
+    }
+
+    .gradient-text {
+        font-size: 1.3rem;
+    }
+
+    .instruction h2 {
+        font-size: 1.3rem;
+    }
+
+    .instruction {
+        margin-top: 10vh;
+    }
+}
+
+@media (min-height: 800px) {
+    .instruction {
+        margin-top: 18vh;
+    }
+}

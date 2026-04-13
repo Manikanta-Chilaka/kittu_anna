@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday Kittu Anna! 🎂</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="floating-stars" id="stars"></div>
+    </div>
+
+    <!-- Flash overlay on cut -->
+    <div class="flash-overlay" id="flash-overlay"></div>
+
+    <!-- Screen 1: Intro -->
+    <section id="intro-screen" class="screen active">
+        <div class="sparkle-ring"></div>
+        <div class="glass-panel">
+            <div class="crown">👑</div>
+            <h1 class="glow-title">Happy Birthday</h1>
+            <h2 class="name-title">Kittu Anna</h2>
+            <div class="divider"><span>✦</span></div>
+            <p class="quote">"The pen that writes the future of Telugu Cinema"</p>
+            <p class="telugu-sub">తెలుగు సినిమా భవిష్యత్తుకు కలం పట్టిన కథా మాంత్రికుడు</p>
+            <div class="wait-container">
+                <span class="wait-text">Preparing your surprise...</span>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screen 2: Cake -->
+    <section id="cake-screen" class="screen">
+        <div class="confetti-container" id="confetti"></div>
+        <canvas id="sparkle-canvas"></canvas>
+
+        <!-- Celebration - NOW AT THE TOP -->
+        <div class="celebration" id="celebration">
+            <div class="cel-sparkles">✨🎉✨</div>
+            <h1 class="gradient-text">Happy Birthday, Kittu Anna! 🎬</h1>
+            <p class="cel-quote">"Stories shape worlds — and your pen shapes the future of Telugu Cinema."</p>
+            <div class="telugu-block">
+                <p class="telugu-main">🎬 తెలుగు సినీ పరిశ్రమ యొక్క భవిష్యత్తు — కథల మాంత్రికుడు! 🌟</p>
+                <p class="telugu-wish">పుట్టినరోజు శుభాకాంక్షలు, కిట్టు అన్నా! 🎂🎉</p>
+                <p class="telugu-blessing">మీ కలం నుండి మరిన్ని అద్భుతమైన కథలు రావాలని కోరుకుంటున్నాం!</p>
+            </div>
+            <div class="badge">
+                <span>🌟 The Future Writer of Telugu Cinema 🌟</span>
+            </div>
+        </div>
+
+        <div class="instruction" id="instruction">
+            <h2>🎂 Make a Wish, Kittu Anna!</h2>
+            <p>Swipe across the cake to cut it ✨</p>
+            <div class="swipe-hint">
+                <div class="swipe-hand">👆</div>
+            </div>
+        </div>
+
+        <div class="cake-area" id="cake-wrapper">
+            <div class="cake-glow"></div>
+            <div class="cake-container" id="cake-container">
+                <img src="cake.png" alt="Birthday Cake" class="cake-base" id="cake-base">
+                <!-- Two halves for actual 3D splitting -->
+                <img src="cake.png" alt="Left" class="cake-half left" id="cake-left">
+                <img src="cake.png" alt="Right" class="cake-half right" id="cake-right">
+                <!-- Cream filling reveal -->
+                <div class="cream-fill" id="cream-fill"></div>
+                <!-- Knife blade visual -->
+                <div class="knife-blade" id="knife-blade">🔪</div>
+                <!-- Slice glow line -->
+                <div class="slice-line" id="slice-line"></div>
+                <!-- Knife trail canvas -->
+                <canvas id="knife-trail" class="knife-trail"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
